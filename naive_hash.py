@@ -25,7 +25,7 @@ def naive_hash(data: bytes, bits: int = 24) -> int:
 
     for byte in data:
         # Mix each input byte into state and constrain to 32 bits
-        state = ((state ^ byte) * 65599) & 0xFFFFFFFF
+        state = ((state ^ byte) * 31) & 0xFFFFFFFF
 
     # Compress output space down to the requested bit-width
     mask = (1 << bits) - 1
@@ -54,3 +54,26 @@ def make_hash_fn(algorithm: str, bits: int = 24) -> Callable[[bytes], int]:
     if algo in ("md5", "sha1", "sha256"):
         return lambda data: truncated_hashlib(algo, data, bits)
     raise ValueError(f"Unsupported algorithm: {algorithm}")
+
+
+def format_bits(value: int, bits: int) -> str:
+    """Format an integer digest as a zero-padded binary string."""
+    return f"{value:0{bits}b}"
+
+
+def format_hex(value: int, bits: int) -> str:
+    """Format an integer digest as a zero-padded hex string."""
+    hex_chars = (bits + 3) // 4
+    return f"{value:0{hex_chars}x}"
+
+
+def hamming_distance(a: int, b: int) -> int:
+    """Count the number of differing bits between two integer digests."""
+    return (a ^ b).bit_count()
+
+
+def bit_diff_visual(a: int, b: int, bits: int) -> str:
+    """Return a visual marker string ('^' where bits differ, '.' where equal)."""
+    bin_a = format_bits(a, bits)
+    bin_b = format_bits(b, bits)
+    return "".join("^" if ca != cb else "." for ca, cb in zip(bin_a, bin_b))
