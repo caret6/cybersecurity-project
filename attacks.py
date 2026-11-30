@@ -7,6 +7,7 @@ From-scratch implementations of generic hash attacks:
   4. Floyd's Cycle-Finding collision      - O(2^(n/2)) time, O(1) memory
 """
 
+import random
 import time
 import tracemalloc
 from collections.abc import Callable
@@ -142,13 +143,13 @@ def birthday_collision_attack(
     _reset_tracemalloc()
     start_time = time.perf_counter()
 
+    rng = random.Random(seed)
     seen: dict[int, bytes] = {}
     evaluations = 0
-    counter = 0
     prefix = f"b{seed}_".encode("ascii")
 
     while True:
-        candidate = prefix + str(counter).encode("ascii")
+        candidate = prefix + f"{rng.getrandbits(64):016x}".encode("ascii")
         digest = hash_fn(candidate)
         evaluations += 1
 
@@ -170,7 +171,6 @@ def birthday_collision_attack(
             )
 
         seen[digest] = candidate
-        counter += 1
 
 
 def floyd_collision_attack(
