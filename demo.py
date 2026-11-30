@@ -1,11 +1,10 @@
 """
 demo.py
-Interactive 5-part live presentation driver for CSCE 377 Hashing Project.
+Interactive, live presentation driver for CSCE 377 Hashing Project.
 
 Usage:
-  python3 demo.py               # Interactive step-by-step mode (Enter to advance)
+  python3 demo.py              # Interactive step-by-step mode
   python3 demo.py --part 3     # Run only Part 3
-  python3 demo.py --seed 42     # Set deterministic seed for reproducible live timing
 """
 
 import argparse
@@ -238,7 +237,7 @@ def part_4_standard_comparison(
     print(
         f"[1] Throughput ({speed_iters:,} hashes) & Avalanche Effect (500 x 1-bit flip pair):\n"
     )
-    hdr = f"{'Algorithm':<20} | {'Full Bits':<9} | {'Hashes / sec':<14} | {'Avg Latency':<12} | {'Avalanche (Mean +/- SD)'}"
+    hdr = f"{'Algorithm':<20} | {'Full Bits':<9} | {'Hashes / sec':<14} | {'Avg Latency':<12} | {'Avalanche (24-bit, Mean +/- SD)'}"
     print(hdr)
     print("-" * len(hdr))
 
@@ -341,7 +340,7 @@ def part_4_standard_comparison(
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--part", type=int, choices=[1, 2, 3, 4, 5])
+    parser.add_argument("--part", type=int, choices=[1, 2, 3, 4])
     args = parser.parse_args()
 
     parts = {

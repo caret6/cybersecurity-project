@@ -44,7 +44,7 @@ def first_preimage_attack(
 ) -> AttackResult:
     """
     Given only a target digest H, find any input x such that h(x) == H.
-    Expected evaluations: ~2^(n-1) average, 2^n worst-case (for unique mapping).
+    Expected evaluations: 2^n average
     """
     _reset_tracemalloc()
     start_time = time.perf_counter()

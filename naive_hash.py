@@ -12,11 +12,6 @@ from collections.abc import Callable
 def naive_hash(data: bytes, bits: int = 24) -> int:
     """
     Compute a simple, non-cryptographic hash truncated to `bits` (1..32).
-
-    Intentional structural weakness:
-    - Multiplication by 65599 only carries bits leftward (no right-shift or
-      rotation), causing weak diffusion (poor avalanche effect), especially
-      on trailing bytes and high-order bit flips.
     """
     if not (1 <= bits <= 32):
         raise ValueError("bits must be between 1 and 32 for naive_hash")
