@@ -1,12 +1,3 @@
-"""
-attacks.py
-From-scratch implementations of generic hash attacks:
-  1. First pre-image brute-force attack   - O(2^n) time, O(1) memory
-  2. Second pre-image brute-force attack  - O(2^n) time, O(1) memory
-  3. Birthday (hash-table) collision      - O(2^(n/2)) time, O(2^(n/2)) memory
-  4. Floyd's Cycle-Finding collision      - O(2^(n/2)) time, O(1) memory
-"""
-
 import random
 import time
 import tracemalloc
@@ -43,10 +34,6 @@ def first_preimage_attack(
     start_nonce: int = 0,
     max_attempts: int | None = None,
 ) -> AttackResult:
-    """
-    Given only a target digest H, find any input x such that h(x) == H.
-    Expected evaluations: 2^n average
-    """
     _reset_tracemalloc()
     start_time = time.perf_counter()
 
@@ -89,9 +76,6 @@ def second_preimage_attack(
     start_nonce: int = 0,
     max_attempts: int | None = None,
 ) -> AttackResult:
-    """
-    Given a known message x1, find a distinct message x2 != x1 with h(x2) == h(x1).
-    """
     target_digest = hash_fn(original_message)
 
     _reset_tracemalloc()
@@ -136,10 +120,6 @@ def birthday_collision_attack(
     algorithm: str = "naive",
     seed: int = 0,
 ) -> AttackResult:
-    """
-    Find any pair (x1, x2) with x1 != x2 and h(x1) == h(x2) using a hash table.
-    Time: O(2^(n/2)), Memory: O(2^(n/2)).
-    """
     _reset_tracemalloc()
     start_time = time.perf_counter()
 
@@ -179,15 +159,6 @@ def floyd_collision_attack(
     algorithm: str = "naive",
     seed: int = 0,
 ) -> AttackResult:
-    """
-    Find a collision (x1 != x2, h(x1) == h(x2)) using Floyd's Cycle-Finding
-    (Tortoise and Hare) algorithm in O(1) memory.
-
-    Chaining rule:
-      - Start at x0 = b"seed_<seed>" (guaranteed outside the 'node_' image space).
-      - Step function f(x) = b"node_<hex(h(x))>" (injective encoding of digest).
-      - When two distinct inputs map to the same next state, their digests match.
-    """
     hex_width = (bits + 3) // 4
     evaluations = 0
 
@@ -202,15 +173,12 @@ def floyd_collision_attack(
 
     x0 = f"seed_{seed}".encode("ascii")
 
-    # Stage 1: Advance tortoise (1 step) and hare (2 steps) until they meet in the cycle
     tortoise = step(x0)
     hare = step(step(x0))
     while tortoise != hare:
         tortoise = step(tortoise)
         hare = step(step(hare))
 
-    # Stage 2: Reset tortoise to x0 and advance both 1 step at a time to locate
-    # the exact two distinct predecessors of the cycle entry point.
     tortoise = x0
     next_t = step(tortoise)
     next_h = step(hare)

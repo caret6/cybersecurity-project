@@ -1,12 +1,3 @@
-"""
-demo.py
-Interactive, live presentation driver for CSCE 377 Hashing Project.
-
-Usage:
-  python3 demo.py              # Interactive step-by-step mode
-  python3 demo.py --part 3     # Run only Part 3
-"""
-
 import argparse
 import hashlib
 import math
@@ -211,7 +202,6 @@ def measure_avalanche(
     for _ in range(samples):
         data = bytearray(rng.getrandbits(8) for _ in range(8))
         h1 = hash_fn(bytes(data))
-        # Flip one random bit in the 8-byte input
         byte_idx = rng.randrange(len(data))
         bit_idx = rng.randrange(8)
         data[byte_idx] ^= 1 << bit_idx
@@ -255,7 +245,6 @@ def part_4_standard_comparison(
         rates[key] = rate
         latency_us = (dt / speed_iters) * 1e6
 
-        # Measure avalanche on matching 24-bit width for a fair apples-to-apples check
         mean_av, sd_av = measure_avalanche(key, bits=24, samples=500, seed=seed)
         print(
             f"{label:<20} | {full_bits:<9} | {rate:>14,.0f} | {latency_us:>9.2f} us | {mean_av:5.1f}% +/- {sd_av:4.1f}%"

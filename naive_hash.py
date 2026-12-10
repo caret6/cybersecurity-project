@@ -1,18 +1,8 @@
-"""
-naive_hash.py
-Custom naive hash function with configurable bit-width, plus truncated
-wrappers around Python's standard hashlib (MD5, SHA-1, SHA-256) for
-controlled comparisons.
-"""
-
 import hashlib
 from collections.abc import Callable
 
 
 def naive_hash(data: bytes, bits: int = 24) -> int:
-    """
-    Compute a simple, non-cryptographic hash truncated to `bits` (1..32).
-    """
     if not (1 <= bits <= 32):
         raise ValueError("bits must be between 1 and 32 for naive_hash")
 
@@ -28,10 +18,6 @@ def naive_hash(data: bytes, bits: int = 24) -> int:
 
 
 def truncated_hashlib(algorithm: str, data: bytes, bits: int = 24) -> int:
-    """
-    Compute a standard cryptographic hash (md5, sha1, sha256) and return
-    its most-significant `bits` bits as an integer.
-    """
     digest_bytes = hashlib.new(algorithm, data).digest()
     total_bits = len(digest_bytes) * 8
     if not (1 <= bits <= total_bits):
@@ -42,7 +28,6 @@ def truncated_hashlib(algorithm: str, data: bytes, bits: int = 24) -> int:
 
 
 def make_hash_fn(algorithm: str, bits: int = 24) -> Callable[[bytes], int]:
-    """Return a uniform (bytes -> int) hash function for any supported algorithm."""
     algo = algorithm.lower()
     if algo == "naive":
         return lambda data: naive_hash(data, bits)
@@ -52,23 +37,19 @@ def make_hash_fn(algorithm: str, bits: int = 24) -> Callable[[bytes], int]:
 
 
 def format_bits(value: int, bits: int) -> str:
-    """Format an integer digest as a zero-padded binary string."""
     return f"{value:0{bits}b}"
 
 
 def format_hex(value: int, bits: int) -> str:
-    """Format an integer digest as a zero-padded hex string."""
     hex_chars = (bits + 3) // 4
     return f"{value:0{hex_chars}x}"
 
 
 def hamming_distance(a: int, b: int) -> int:
-    """Count the number of differing bits between two integer digests."""
     return (a ^ b).bit_count()
 
 
 def bit_diff_visual(a: int, b: int, bits: int) -> str:
-    """Return a visual marker string ('^' where bits differ, '.' where equal)."""
     bin_a = format_bits(a, bits)
     bin_b = format_bits(b, bits)
     return "".join("^" if ca != cb else "." for ca, cb in zip(bin_a, bin_b))
