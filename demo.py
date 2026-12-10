@@ -164,7 +164,7 @@ def part_2_preimage_attacks(bits: int = 18, seed: int = 42) -> None:
     )
 
 
-def part_3_collision_attacks(bits: int = 26, seed: int = 42) -> None:
+def part_3_collision_attacks(bits: int = 32, seed: int = 42) -> None:
     banner(f"PART 3: Collision Attacks (Birthday & Floyd's) ({bits}-bit Naive Hash)")
 
     hash_fn = make_hash_fn("naive", bits)
