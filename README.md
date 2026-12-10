@@ -3,7 +3,7 @@
 ## Description
 
 This repo contains an interactive Python demo showing fundamental properties of
-cyptographic hash functions and their vulnerabilities at low bit-lengths. We
+cryptographic hash functions and their vulnerabilities at low bit-lengths. We
 implemented both pre-image and collision attacks to test against a custom naive
 hash function as well as established functions (`MD5`, `SHA-1`, `SHA-256`).
 
